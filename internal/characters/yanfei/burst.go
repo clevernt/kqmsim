@@ -103,10 +103,7 @@ func (c *char) burstAddSealHook() func() {
 		if !c.StatusIsActive(burstBuffKey) {
 			return
 		}
-		if c.sealCount < c.maxTags {
-			c.sealCount++
-		}
-		c.AddStatus(sealBuffKey, 600, true)
+		c.addSeal()
 
 		c.Core.Log.NewEvent("yanfei gained seal from burst", glog.LogCharacterEvent, c.Index()).
 			Write("current_seals", c.sealCount)

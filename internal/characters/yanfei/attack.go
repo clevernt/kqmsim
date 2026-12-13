@@ -54,10 +54,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		if done {
 			return
 		}
-		if c.sealCount < c.maxTags {
-			c.sealCount++
-		}
-		c.AddStatus(sealBuffKey, 600, true)
+		c.addSeal()
 		c.Core.Log.NewEvent("yanfei gained a seal from normal attack", glog.LogCharacterEvent, c.Index()).
 			Write("current_seals", c.sealCount)
 		done = true

@@ -16,6 +16,7 @@ var (
 )
 
 const chargeHitmark = 63
+const sealedVerdictAbil = "Charge Attack (Sealed Verdict)"
 
 func init() {
 	chargeFrames = frames.InitAbilSlice(79)          // CA -> N1
@@ -47,8 +48,14 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		PoiseDMG:   80,
 		Element:    attributes.Pyro,
 		Durability: 25,
-		Mult:       charge[c.sealCount][c.TalentLvlAttack()],
+		Mult:       charge[c.sealCount][c.TalentLvlAttack()] * c.chargeMult,
 	}
+
+	c.chargeSeals = c.sealCount
+
+    if c.Core.Player.HasYinAndYang() && c.sealCount == c.maxTags {
+        ai.Abil = sealedVerdictAbil
+    }
 
 	// add windup if we're in idle or swap only
 	windup := 16
